@@ -1,5 +1,8 @@
 import 'package:dart_project/firebase_options.dart';
 import 'package:dart_project/login_view.dart';
+import 'package:dart_project/views/dashboard.dart';
+import 'package:dart_project/views/verify_email_view.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -15,21 +18,17 @@ class HomePage extends StatelessWidget {
       builder: (context, snapshot) {
         switch (snapshot.connectionState) {
           case ConnectionState.done:
-            // final user = FirebaseAuth.instance.currentUser;
-            // print(user);
-            // if (user?.emailVerified ?? false) {
-            //   return const Text("Verified!");
-            // } else {
-            //   return const VerifyEmailView();
-            //   // print("Please verify your email");
-            //   // Navigator.of(context).push(
-            //   //   MaterialPageRoute(
-            //   //     builder: (context) => const
-            //   //   ),
-            //   // );
-            // }
-            // return Text("Done");
-            return const LoginView();
+            final user = FirebaseAuth.instance.currentUser;
+            if (user != null) {
+              if (user.emailVerified) {
+                // * User is logged in and his email is verified
+                return Dashboard();
+              } else {
+                return const VerifyEmailView();
+              }
+            } else {
+              return const LoginView();
+            }
           default:
             return Center(child: CircularProgressIndicator());
         }

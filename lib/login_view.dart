@@ -87,6 +87,9 @@ class _LoginViewState extends State<LoginView> {
                       password: password,
                     );
                 print(userCredentials);
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil("/dashboard/", (route) => false);
               } on FirebaseAuthException catch (e) {
                 if (e.code == "invalid-credential") {
                   print("Invalid email or password");
