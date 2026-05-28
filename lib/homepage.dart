@@ -22,7 +22,7 @@ class HomePage extends StatelessWidget {
             if (user != null) {
               if (user.emailVerified) {
                 // * User is logged in and his email is verified
-                return Dashboard();
+                return const Dashboard();
               } else {
                 return const VerifyEmailView();
               }
